@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>TextilTrend - Ropa Casual Moderna</title>
+
+  <!-- ICONOS -->
+  <link rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+  <!-- CSS -->
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial,sans-serif;
+    }
+
+    body{
+      background:#f5f5f5;
+      color:#222;
+    }
+
+    /* HEADER */
+
+    .header{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:20px 8%;
+      background:white;
+      box-shadow:0 2px 10px rgba(0,0,0,0.1);
+      position:sticky;
+      top:0;
+      z-index:1000;
+    }
+
+    .logo{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      color:#2563eb;
+    }
+
+    .navbar{
+      display:flex;
+      gap:20px;
+    }
+
+    .navbar a{
+      text-decoration:none;
+      color:#333;
+      font-weight:bold;
+      transition:0.3s;
+    }
+
+    .navbar a:hover{
+      color:#10b981;
+    }
+
+    .header-icons{
+      display:flex;
+      align-items:center;
+      gap:15px;
+    }
+
+    .search-box input{
+      padding:10px;
+      border-radius:8px;
+      border:1px solid #ccc;
+    }
+
+    .cart-icon{
+      position:relative;
+      font-size:22px;
+      cursor:pointer;
+    }
+
+    .cart-icon span{
+      position:absolute;
+      top:-10px;
+      right:-10px;
+      background:#10b981;
+      color:white;
+      border-radius:50%;
+      padding:2px 6px;
+      font-size:12px;
+    }
+
+    /* HERO */
+
+    .hero{
+      height:90vh;
+
+      background:
+      linear-gradient(rgba(0,0,0,0.4),rgba(0,0,0,0.4)),
+      url('https://images.unsplash.com/photo-1523381210434-271e8be1f52b?q=80&w=1400&auto=format&fit=crop');
+
+      background-size:cover;
+      background-position:center;
+
+      display:flex;
+      justify-content:center;
+      align-items:center;
+
+      text-align:center;
+      color:white;
+    }
+
+    .hero-content h1{
+      font-size:4rem;
+      margin-bottom:20px;
+    }
+
+    .hero-content p{
+      font-size:1.2rem;
+      margin-bottom:20px;
+    }
+
+    /* BOTÓN */
+
+    .btn{
+      background:#2563eb;
+      color:white;
+      border:none;
+      padding:14px 28px;
+      border-radius:10px;
+      cursor:pointer;
+      transition:0.3s;
+      font-size:16px;
+    }
+
+    .btn:hover{
+      background:#10b981;
+      transform:translateY(-3px);
+    }
+
+    /* TITULOS */
+
+    .section-title{
+      text-align:center;
+      margin:50px 0 30px;
+      font-size:2rem;
+    }
+
+    /* CATEGORIES */
+
+    .categories-container{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:20px;
+      padding:0 8%;
+    }
+
+    .category-card{
+      background:white;
+      padding:30px;
+      border-radius:15px;
+      text-align:center;
+      transition:0.3s;
+    }
+
+    .category-card:hover{
+      transform:translateY(-5px);
+    }
+
+    .category-card i{
+      font-size:40px;
+      color:#2563eb;
+      margin-bottom:10px;
+    }
+
+    /* FILTROS */
+
+    .filters{
+      display:flex;
+      justify-content:center;
+      gap:20px;
+      flex-wrap:wrap;
+      margin-bottom:30px;
+    }
+
+    .filters select{
+      padding:10px;
+      border-radius:8px;
+      border:1px solid #ccc;
+    }
+
+    /* PRODUCTOS */
+
+    .products-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:25px;
+      padding:0 8% 50px;
+    }
+
+    .product-card{
+      background:white;
+      border-radius:15px;
+      overflow:hidden;
+      transition:0.3s;
+    }
+
+    .product-card:hover{
+      transform:translateY(-5px);
+      box-shadow:0 8px 20px rgba(0,0,0,0.1);
+    }
+
+    .product-card img{
+      width:100%;
+      height:300px;
+      object-fit:cover;
+    }
+
+    .product-info{
+      padding:20px;
+    }
+
+    .price{
+      color:#10b981;
+      font-weight:bold;
+      margin:10px 0;
+      font-size:1.2rem;
+    }
+
+    /* MODAL */
+
+    .product-modal{
+      display:none;
+      position:fixed;
+      inset:0;
+      background:rgba(0,0,0,0.6);
+      justify-content:center;
+      align-items:center;
+      z-index:2000;
+    }
+
+    .modal-content{
+      background:white;
+      width:90%;
+      max-width:900px;
+      padding:20px;
+      border-radius:15px;
+      position:relative;
+    }
+
+    .close-modal{
+      position:absolute;
+      top:15px;
+      right:20px;
+      font-size:30px;
+      cursor:pointer;
+    }
+
+    .modal-body{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:20px;
+    }
+
+    .modal-body img{
+      width:100%;
+      border-radius:10px;
+    }
+
+    /* CARRITO */
+
+    .cart-sidebar{
+      position:fixed;
+      top:0;
+      right:-400px;
+      width:400px;
+      height:100vh;
+      background:white;
+      transition:0.4s;
+      z-index:3000;
+      padding:20px;
+      overflow-y:auto;
+      box-shadow:-2px 0 10px rgba(0,0,0,0.2);
+    }
+
+    .cart-sidebar.active{
+      right:0;
+    }
+
+    .cart-item{
+      display:flex;
+      gap:10px;
+      margin-bottom:20px;
+    }
+
+    .cart-item img{
+      width:80px;
+      height:80px;
+      object-fit:cover;
+      border-radius:10px;
+    }
+
+    /* CHECKOUT */
+
+    .checkout-section{
+      padding:60px 8%;
+    }
+
+    .checkout-container{
+      background:white;
+      padding:30px;
+      border-radius:15px;
+    }
+
+    .checkout-container form{
+      display:flex;
+      flex-direction:column;
+      gap:15px;
+    }
+
+    .checkout-container input{
+      padding:12px;
+      border-radius:8px;
+      border:1px solid #ccc;
+    }
+
+    .payment-options{
+      display:grid;
+      gap:10px;
+    }
+
+    /* NEWSLETTER */
+
+    .newsletter{
+      padding:60px 8%;
+      text-align:center;
+    }
+
+    .newsletter form{
+      margin-top:20px;
+      display:flex;
+      justify-content:center;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+
+    .newsletter input{
+      padding:12px;
+      width:300px;
+      border-radius:8px;
+      border:1px solid #ccc;
+    }
+
+    /* CHATBOT */
+
+    .chatbot-container{
+      position:fixed;
+      bottom:20px;
+      right:20px;
+      width:320px;
+      z-index:5000;
+    }
+
+    .chatbot-header{
+      background:#2563eb;
+      color:white;
+      padding:15px;
+      border-radius:15px 15px 0 0;
+      cursor:pointer;
+    }
+
+    .chatbot-body{
+      display:none;
+      background:white;
+      border-radius:0 0 15px 15px;
+      overflow:hidden;
+    }
+
+    .chat-messages{
+      height:250px;
+      overflow-y:auto;
+      padding:15px;
+    }
+
+    .bot-message,
+    .user-message{
+      margin-bottom:10px;
+      padding:10px;
+      border-radius:10px;
+    }
+
+    .bot-message{
+      background:#e5e7eb;
+    }
+
+    .user-message{
+      background:#2563eb;
+      color:white;
+    }
+
+    .chatbot-body input{
+      width:100%;
+      padding:15px;
+      border:none;
+      border-top:1px solid #ddd;
+    }
+
+    /* FOOTER */
+
+    .footer{
+      background:#111827;
+      color:white;
+      padding:50px 8%;
+      text-align:center;
+    }
+
+    /* RESPONSIVE */
+
+    @media(max-width:768px){
+
+      .navbar{
+        display:none;
+      }
+
+      .hero-content h1{
+        font-size:2.5rem;
+      }
+
+      .modal-body{
+        grid-template-columns:1fr;
+      }
+
+      .cart-sidebar{
+        width:100%;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+
+  <header class="header">
+
+    <div class="logo">
+      <i class="fa-solid fa-shirt"></i>
+      <h2>TextilTrend</h2>
+    </div>
+
+    <nav class="navbar">
+      <a href="#">Inicio</a>
+      <a href="#">Tienda</a>
+      <a href="#">Categorías</a>
+      <a href="#">Ofertas</a>
+      <a href="#">Contacto</a>
+    </nav>
+
+    <div class="header-icons">
+
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Buscar productos...">
+      </div>
+
+      <div class="cart-icon" id="cartBtn">
+        <i class="fa-solid fa-cart-shopping"></i>
+        <span id="cartCount">0</span>
+      </div>
+
+    </div>
+
+  </header>
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <div class="hero-content">
+
+      <h1>Moda Casual Colombiana</h1>
+
+      <p>
+        Descubre las nuevas tendencias en ropa moderna,
+        cómoda y auténtica.
+      </p>
+
+      <button class="btn" onclick="scrollToProducts()">
+        Comprar Ahora
+      </button>
+
+    </div>
+
+  </section>
+
+  <!-- CATEGORÍAS -->
+
+  <section>
+
+    <h2 class="section-title">
+      Categorías Destacadas
+    </h2>
+
+    <div class="categories-container">
+
+      <div class="category-card">
+        <i class="fa-solid fa-shirt"></i>
+        <h3>Camisetas</h3>
+      </div>
+
+      <div class="category-card">
+        <i class="fa-solid fa-user"></i>
+        <h3>Chaquetas</h3>
+      </div>
+
+      <div class="category-card">
+        <i class="fa-solid fa-person-dress"></i>
+        <h3>Vestidos</h3>
+      </div>
+
+      <div class="category-card">
+        <i class="fa-solid fa-socks"></i>
+        <h3>Accesorios</h3>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FILTROS -->
+
+  <section id="shop">
+
+    <h2 class="section-title">Nuestra Tienda</h2>
+
+    <div class="filters">
+
+      <select id="categoryFilter">
+        <option value="all">Todas las categorías</option>
+        <option value="Camisetas">Camisetas</option>
+        <option value="Chaquetas">Chaquetas</option>
+        <option value="Vestidos">Vestidos</option>
+        <option value="Pantalones">Pantalones</option>
+      </select>
+
+    </div>
+
+  </section>
+
+  <!-- PRODUCTOS -->
+
+  <section>
+
+    <div class="products-grid" id="productsGrid"></div>
+
+  </section>
+
+  <!-- MODAL -->
+
+  <div class="product-modal" id="productModal">
+
+    <div class="modal-content">
+
+      <span class="close-modal" id="closeModal">
+        &times;
+      </span>
+
+      <div class="modal-body" id="modalBody"></div>
+
+    </div>
+
+  </div>
+
+  <!-- CARRITO -->
+
+  <div class="cart-sidebar" id="cartSidebar">
+
+    <h2>Carrito</h2>
+
+    <br>
+
+    <div id="cartItems"></div>
+
+    <h3>
+      Total:
+      <span id="cartTotal">$0</span>
+    </h3>
+
+    <br>
+
+    <button class="btn" id="checkoutBtn">
+      Finalizar Compra
+    </button>
+
+  </div>
+
+  <!-- CHECKOUT -->
+
+  <section class="checkout-section">
+
+    <div class="checkout-container">
+
+      <h2>Checkout</h2>
+
+      <br>
+
+      <form id="checkoutForm">
+
+        <input type="text" placeholder="Nombre completo" required>
+
+        <input type="email" placeholder="Correo electrónico" required>
+
+        <input type="text" placeholder="Dirección de envío" required>
+
+        <h3>Métodos de Pago</h3>
+
+        <div class="payment-options">
+
+          <label>
+            <input type="radio" name="payment" required>
+            Visa / Mastercard / Amex
+          </label>
+
+          <label>
+            <input type="radio" name="payment">
+            PSE - Bancolombia
+          </label>
+
+          <label>
+            <input type="radio" name="payment">
+            PSE - Nequi
+          </label>
+
+          <label>
+            <input type="radio" name="payment">
+            PSE - Davivienda
+          </label>
+
+          <label>
+            <input type="radio" name="payment">
+            Mercado Pago / PayPal
+          </label>
+
+        </div>
+
+        <button class="btn" type="submit">
+          Pagar Ahora
+        </button>
+
+      </form>
+
+      <br>
+
+      <div id="paymentMessage"></div>
+
+    </div>
+
+  </section>
+
+  <!-- NEWSLETTER -->
+
+  <section class="newsletter">
+
+    <h2>Suscríbete al Newsletter</h2>
+
+    <form id="newsletterForm">
+
+      <input
+      type="email"
+      id="newsletterEmail"
+      placeholder="Ingresa tu correo"
+      required>
+
+      <button class="btn" type="submit">
+        Suscribirme
+      </button>
+
+    </form>
+
+    <br>
+
+    <p id="newsletterMessage"></p>
+
+  </section>
+
+  <!-- CHATBOT -->
+
+  <div class="chatbot-container">
+
+    <div class="chatbot-header" id="chatbotToggle">
+      💬 Ayuda
+    </div>
+
+    <div class="chatbot-body" id="chatbotBody">
+
+      <div class="chat-messages" id="chatMessages">
+
+        <div class="bot-message">
+          ¡Hola! Soy el asistente de TextilTrend 👋
+        </div>
+
+      </div>
+
+      <input
+      type="text"
+      id="chatInput"
+      placeholder="Escribe tu pregunta...">
+
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+
+  <footer class="footer">
+
+    <h2>TextilTrend</h2>
+
+    <br>
+
+    <p>
+      Moda casual moderna hecha en Colombia.
+    </p>
+
+    <br>
+
+    <p>
+      contacto@textiltrend.com
+    </p>
+
+  </footer>
+
+  <!-- JAVASCRIPT -->
+
+  <script>
+
+    const products = [
+
+      {
+        id:1,
+        name:"Camiseta Urbana Azul",
+        category:"Camisetas",
+        price:65000,
+        image:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?q=80&w=1000",
+        description:"Camiseta casual premium."
+      },
+
+      {
+        id:2,
+        name:"Chaqueta Denim",
+        category:"Chaquetas",
+        price:140000,
+        image:"https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?q=80&w=1000",
+        description:"Chaqueta moderna de mezclilla."
+      },
+
+      {
+        id:3,
+        name:"Vestido Casual Verde",
+        category:"Vestidos",
+        price:120000,
+        image:"https://images.unsplash.com/photo-1496747611176-843222e1e57c?q=80&w=1000",
+        description:"Vestido elegante y moderno."
+      },
+
+      {
+        id:4,
+        name:"Pantalón Slim Fit",
+        category:"Pantalones",
+        price:95000,
+        image:"https://images.unsplash.com/photo-1473966968600-fa801b869a1a?q=80&w=1000",
+        description:"Pantalón cómodo y elegante."
+      }
+
+    ];
+
+    const productsGrid =
+    document.getElementById("productsGrid");
+
+    let cart =
+    JSON.parse(localStorage.getItem("cart")) || [];
+
+    function displayProducts(items){
+
+      productsGrid.innerHTML = "";
+
+      items.forEach(product => {
+
+        productsGrid.innerHTML += `
+
+          <div class="product-card">
+
+            <img src="${product.image}">
+
+            <div class="product-info">
+
+              <h3>${product.name}</h3>
+
+              <p>${product.category}</p>
+
+              <div class="price">
+                $${product.price.toLocaleString()}
+              </div>
+
+              <button class="btn"
+              onclick="openModal(${product.id})">
+
+                Ver Producto
+
+              </button>
+
+            </div>
+
+          </div>
+
+        `;
+      });
+    }
+
+    displayProducts(products);
+
+    const modal =
+    document.getElementById("productModal");
+
+    const modalBody =
+    document.getElementById("modalBody");
+
+    function openModal(id){
+
+      const product =
+      products.find(p => p.id === id);
+
+      modalBody.innerHTML = `
+
+        <img src="${product.image}">
+
+        <div>
+
+          <h2>${product.name}</h2>
+
+          <div class="price">
+            $${product.price.toLocaleString()}
+          </div>
+
+          <p>${product.description}</p>
+
+          <br>
+
+          <button class="btn"
+          onclick="addToCart(${product.id})">
+
+            Añadir al carrito
+
+          </button>
+
+        </div>
+
+      `;
+
+      modal.style.display = "flex";
+    }
+
+    document.getElementById("closeModal")
+    .onclick = () => {
+
+      modal.style.display = "none";
+    };
+
+    function addToCart(id){
+
+      const product =
+      products.find(p => p.id === id);
+
+      const existing =
+      cart.find(item => item.id === id);
+
+      if(existing){
+
+        existing.quantity++;
+
+      }else{
+
+        cart.push({
+          ...product,
+          quantity:1
+        });
+
+      }
+
+      updateCart();
+
+      alert("Producto agregado al carrito");
+    }
+
+    function updateCart(){
+
+      const cartItems =
+      document.getElementById("cartItems");
+
+      const cartTotal =
+      document.getElementById("cartTotal");
+
+      const cartCount =
+      document.getElementById("cartCount");
+
+      cartItems.innerHTML = "";
+
+      let total = 0;
+
+      cart.forEach(item => {
+
+        total += item.price * item.quantity;
+
+        cartItems.innerHTML += `
+
+          <div class="cart-item">
+
+            <img src="${item.image}">
+
+            <div>
+
+              <h4>${item.name}</h4>
+
+              <p>
+                $${item.price.toLocaleString()}
+              </p>
+
+            </div>
+
+          </div>
+
+        `;
+      });
+
+      cartTotal.innerText =
+      `$${total.toLocaleString()}`;
+
+      cartCount.innerText =
+      cart.length;
+
+      localStorage.setItem(
+        "cart",
+        JSON.stringify(cart)
+      );
+    }
+
+    updateCart();
+
+    document.getElementById("cartBtn")
+    .onclick = () => {
+
+      document.getElementById("cartSidebar")
+      .classList.toggle("active");
+    };
+
+    function scrollToProducts(){
+
+      document.getElementById("shop")
+      .scrollIntoView({
+        behavior:"smooth"
+      });
+    }
+
+    document.getElementById("searchInput")
+    .addEventListener("input",(e)=>{
+
+      const value =
+      e.target.value.toLowerCase();
+
+      const filtered =
+      products.filter(product =>
+
+        product.name
+        .toLowerCase()
+        .includes(value)
+
+      );
+
+      displayProducts(filtered);
+
+    });
+
+    document.getElementById("categoryFilter")
+    .addEventListener("change",(e)=>{
+
+      const category = e.target.value;
+
+      if(category === "all"){
+
+        displayProducts(products);
+
+      }else{
+
+        const filtered =
+        products.filter(product =>
+
+          product.category === category
+
+        );
+
+        displayProducts(filtered);
+      }
+
+    });
+
+    document.getElementById("newsletterForm")
+    .addEventListener("submit",(e)=>{
+
+      e.preventDefault();
+
+      const email =
+      document.getElementById("newsletterEmail").value;
+
+      document.getElementById("newsletterMessage")
+      .innerHTML =
+      `Gracias por suscribirte ${email} 🎉`;
+
+    });
+
+    document.getElementById("checkoutForm")
+    .addEventListener("submit",(e)=>{
+
+      e.preventDefault();
+
+      const order =
+      Math.floor(Math.random()*100000);
+
+      document.getElementById("paymentMessage")
+      .innerHTML = `
+
+        <h3 style="color:green;">
+          ✅ Pago exitoso
+        </h3>
+
+        <p>
+          Número de orden: #${order}
+        </p>
+
+      `;
+
+    });
+
+    const chatbotToggle =
+    document.getElementById("chatbotToggle");
+
+    const chatbotBody =
+    document.getElementById("chatbotBody");
+
+    chatbotToggle.onclick = ()=>{
+
+      chatbotBody.style.display =
+
+      chatbotBody.style.display === "block"
+      ? "none"
+      : "block";
+    };
+
+    const chatInput =
+    document.getElementById("chatInput");
+
+    const chatMessages =
+    document.getElementById("chatMessages");
+
+    chatInput.addEventListener("keypress",(e)=>{
+
+      if(e.key === "Enter"){
+
+        const text = chatInput.value;
+
+        if(text.trim()==="") return;
+
+        addMessage(text,"user-message");
+
+        botReply(text);
+
+        chatInput.value = "";
+      }
+
+    });
+
+    function addMessage(text,className){
+
+      const div =
+      document.createElement("div");
+
+      div.className = className;
+
+      div.innerText = text;
+
+      chatMessages.appendChild(div);
+    }
+
+    function botReply(text){
+
+      text = text.toLowerCase();
+
+      let response =
+      "No entendí tu pregunta.";
+
+      if(text.includes("talla")){
+
+        response =
+        "Tenemos tallas S, M, L y XL.";
+
+      }
+
+      else if(text.includes("envio")){
+
+        response =
+        "Los envíos tardan de 2 a 5 días.";
+
+      }
+
+      else if(text.includes("devol")){
+
+        response =
+        "Puedes devolver productos en 15 días.";
+
+      }
+
+      setTimeout(()=>{
+
+        addMessage(response,"bot-message");
+
+      },500);
+    }
+
+  </script>
+
+</body>
+</html>
